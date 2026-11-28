@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_erp__items
+    columns:
+      - name: item_id
+        data_tests: [unique, not_null]
+  - name: stg_erp__warehouses
+    columns:
+      - name: warehouse_id
+        data_tests: [unique, not_null]
+  - name: stg_erp__item_prices
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [item_id, price_month]
+    columns:
+      - name: unit_price
+        data_tests: [not_null]
+  - name: stg_erp__stock_movements
+    columns:
+      - name: movement_id
+        data_tests: [unique, not_null]
+      - name: movement_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [OPENING, RECEIPT, ISSUE]
+      - name: item_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_erp__items')
+                field: item_id
+      - name: warehouse_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_erp__warehouses')
+                field: warehouse_id
+  - name: stg_erp__manual_corrections
+    columns:
+      - name: correction_id
+        data_tests: [unique, not_null]

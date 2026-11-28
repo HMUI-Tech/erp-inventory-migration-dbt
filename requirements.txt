@@ -1,0 +1,5 @@
+dbt-core~=1.10
+dbt-duckdb~=1.9
+duckdb>=1.1
+pandas>=2.0
+numpy>=1.26

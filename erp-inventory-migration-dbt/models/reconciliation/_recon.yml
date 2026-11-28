@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: recon_stock_change_vs_legacy
+    description: Row-level comparison of new vs legacy output for every closed month.
+    columns:
+      - name: recon_status
+        description: match | quantity_mismatch | value_mismatch | missing_in_new | missing_in_legacy
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [match]
+              config:
+                severity: error
+  - name: recon_monthly_summary
+    description: Go-live gate. Every closed month must show MATCH.

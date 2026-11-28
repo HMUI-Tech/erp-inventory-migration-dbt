@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: fct_stock_value_change
+    description: Month-end stock value and month-over-month change. Grain = month x warehouse x item.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [month, warehouse_id, item_id]
+    columns:
+      - name: closing_quantity
+        data_tests: [not_null]
+      - name: stock_change
+        data_tests: [not_null]
+  - name: fct_stock_change_journal
+    description: Balanced GL journal for the stock change, two lines per warehouse and month.

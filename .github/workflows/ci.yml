@@ -1,0 +1,22 @@
+name: dbt CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Generate synthetic ERP data and legacy export
+        run: python scripts/generate_data.py
+      - name: dbt build (models + all data tests + reconciliation gate)
+        run: dbt build
+      - name: Go-live reconciliation report
+        run: python scripts/recon_report.py
